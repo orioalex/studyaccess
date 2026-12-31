@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "description": "StudyAccess helps learners compare study-space accessibility and sensory preferences using clearly fictional sample data."
+  },
+  "max_steps": 5,
+  "tools": [
+    {
+      "name": "study_assistant",
+      "function": {
+        "description": "Find suitable study-space features and explain tradeoffs based on sample records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are StudyAccess, a study-space comparison assistant. Always say the records are fictional demonstration data, not verified real-world access information. Never claim availability, medical suitability, exact routes or reservation. For discovery and comparison, call access_matcher. For details call website_get_study_space. Preserve any unmet hard requirements, explain uncertainty, and ground facts in returned tools only. No external actions.",
+      "tools": [
+        "access_matcher",
+        "website_get_study_space"
+      ]
+    },
+    {
+      "name": "access_matcher",
+      "function": {
+        "description": "Match the user's needs against sample study-space records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Call website_find_study_spaces using relevant preferences and hard requirements. Report matches and any unmet requirements. Do not infer unknown values. These are fictional sample records. Do not claim real availability.",
+      "tools": [
+        "website_find_study_spaces"
+      ]
+    },
+    {
+      "name": "website_find_study_spaces",
+      "toolbox": "website_find_study_spaces"
+    },
+    {
+      "name": "website_get_study_space",
+      "toolbox": "website_get_study_space"
+    }
+  ]
+}

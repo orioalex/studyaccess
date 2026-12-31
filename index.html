@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyAccess — find a space that fits</title><link rel="agent-manifest" href="agent-manifest.json"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="brand">StudyAccess <span>Prototype</span></div><a href="#assistant">Assistant</a></header>
+<main>
+<section class="intro"><p class="kicker">Everyone studies differently.</p><h1>Find a space that fits your needs.</h1><p>Explore quietness, access, lighting and power together — without treating unknown access details as a match.</p><div class="notice" role="note">All locations, amenities, distances and opening hours are fictional demonstration data. Never use this prototype to plan real-world access.</div></section>
+<section class="layout">
+<div class="panel"><h2>Your preferences</h2><form id="finder">
+<label class="check"><input type="checkbox" name="stepFree"> Confirmed step-free access</label><label class="check"><input type="checkbox" name="accessibleRestroom"> Confirmed accessible restroom</label><label class="check"><input type="checkbox" name="outlets"> Power outlets required</label>
+<label>Maximum noise<select name="maxNoise"><option value="">Any</option><option value="1">Very quiet</option><option value="2">Quiet</option><option value="3">Moderate</option><option value="4">Busy</option><option value="5">Any sound level</option></select></label>
+<label>Maximum walk<select name="maxDistance"><option value="">Any</option><option value="1">1 minute</option><option value="2">2 minutes</option><option value="3">3 minutes</option><option value="5">5 minutes</option></select></label>
+<label>Preferred lighting<select name="lighting"><option value="">Any</option><option>soft</option><option>natural</option><option>bright</option></select></label>
+<button type="submit">Find matches</button></form></div>
+<div class="panel" aria-live="polite"><h2>Matching spaces</h2><p id="count"></p><div id="results" class="results"></div><details><summary>Why other spaces may not fit</summary><ul id="exclusions"></ul></details></div>
+</section>
+<section class="panel assistant" id="assistant"><h2>Ask StudyAccess</h2><p>The browser assistant can call a matching agent and look up sample records. A personal OpenRouter API key is optional for chat; the filters above work without one. This prototype never sends credentials except to the explicitly selected OpenRouter model endpoint. Model calls can incur charges on your account.</p>
+<form id="chat"><label>OpenRouter key (kept in memory for this session)<input type="password" id="key" data-agent-check="api-key" autocomplete="off" placeholder="Enter your own key"></label><label>Model<input id="model" value="openai/gpt-4o-mini" autocomplete="off"></label><label>Your question<textarea id="question" data-agent-check="input" required placeholder="Find me a quiet, step-free room with outlets."></textarea></label><button type="submit" data-agent-check="send">Ask assistant</button></form>
+<p id="status" role="status"></p><pre id="answer" aria-live="polite"></pre></section>
+</main><footer>Fictional data • No reservations, tracking or account storage.</footer><script type="module" src="app.mjs"></script></body></html>

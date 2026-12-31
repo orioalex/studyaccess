@@ -1,0 +1,26 @@
+{
+  "networks": [
+    {
+      "name": "study_access",
+      "front_man": "study_assistant",
+      "hocon": "study_access.network.json"
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "model": "openai/gpt-4o-mini"
+  },
+  "peer_policy": {
+    "mode": "closed"
+  },
+  "allowed_peers": [],
+  "actions": {
+    "agentTools": [
+      "find_study_spaces",
+      "get_study_space"
+    ],
+    "module": "./site-actions.mjs",
+    "version": 1
+  }
+}
